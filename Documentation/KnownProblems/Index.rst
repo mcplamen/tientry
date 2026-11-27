@@ -15,8 +15,10 @@ Check in this order:
 
 #.  The Powermail content element has an event in the tab
     :guilabel:`Tientry`.
-#.  The form fields have the markers ``name`` and ``email``
-    (see :ref:`editor-form-fields`).
+#.  The markers in the tab :guilabel:`Tientry` match the markers of the
+    form fields (see :ref:`editor-form-fields`). The log entry for a
+    missing name or email lists the markers the form really has
+    (``markersInForm``).
 #.  The API key is set and belongs to the Tientry account that owns the
     event (see :ref:`configuration-extension`).
 #.  A site set or static template of this extension is active, or your own
@@ -59,7 +61,7 @@ German.
 Apple Wallet
 ============
 
-Version 1.0 shows a Google Wallet button only. On devices without Google
+Version 1.13 shows a Google Wallet button only. On devices without Google
 Wallet the visitor can use the PDF ticket.
 
 ..  _known-problems-form-framework:
@@ -67,8 +69,8 @@ Wallet the visitor can use the PDF ticket.
 TYPO3 Form Framework
 ====================
 
-Version 1.0 supports Powermail only. Support for the TYPO3 Form Framework
-(EXT:form) is planned for version 1.1.
+Version 1.13 supports Powermail only. Support for the TYPO3 Form Framework
+(EXT:form) is planned for a future version.
 
 ..  _known-problems-powermail-upgrade:
 

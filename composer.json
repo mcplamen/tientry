@@ -23,8 +23,8 @@
     ],
     "license": "GPL-2.0-or-later",
     "support": {
-        "issues": "https://github.com/tientryteam/tientry/issues",
-        "source": "https://github.com/tientryteam/tientry",
+        "issues": "https://github.com/mcplamen/tientry/issues",
+        "source": "https://github.com/mcplamen/tientry",
         "docs": "https://docs.typo3.org/p/tientryteam/tientry/main/en-us/"
     },
     "require": {

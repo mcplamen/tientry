@@ -47,6 +47,22 @@
                 <source>Used only if no event is selected above. The ID is part of the event address in Tientry: /events/5/edit means ID 5.</source>
                 <target>Ползва се само ако по-горе не е избрано събитие. ID-то се вижда в адреса на събитието в Tientry, например /events/5/edit означава ID 5.</target>
             </trans-unit>
+            <trans-unit id="flexform.nameMarkers" resname="flexform.nameMarkers">
+                <source>Field markers for the name</source>
+                <target>Маркери на полетата за име</target>
+            </trans-unit>
+            <trans-unit id="flexform.nameMarkers.description" resname="flexform.nameMarkers.description">
+                <source>Marker of the Powermail field with the name. If the name is split into several fields, enter all markers in the right order, separated by commas, e.g. "firstname, lastname". The values are joined with a space. Empty: "name".</source>
+                <target>Маркерът на полето в Powermail, в което е името. Ако името е в няколко полета, въведете всички маркери в правилния ред, разделени със запетая, например "firstname, lastname". Стойностите се съединяват с интервал. Празно: "name".</target>
+            </trans-unit>
+            <trans-unit id="flexform.emailMarker" resname="flexform.emailMarker">
+                <source>Field marker for the email address</source>
+                <target>Маркер на полето за имейл</target>
+            </trans-unit>
+            <trans-unit id="flexform.emailMarker.description" resname="flexform.emailMarker.description">
+                <source>Marker of the Powermail field with the email address. Tientry sends the ticket to this address. Empty: "email".</source>
+                <target>Маркерът на полето в Powermail с имейл адреса. Tientry изпраща билета на този адрес. Празно: "email".</target>
+            </trans-unit>
             <trans-unit id="flexform.locale" resname="flexform.locale">
                 <source>Language of the ticket and the Tientry email</source>
                 <target>Език на билета и имейла от Tientry</target>

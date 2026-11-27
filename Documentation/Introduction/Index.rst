@@ -46,10 +46,10 @@ Requirements
 
 ..  _limitations:
 
-Scope of version 1.0
-====================
+Scope of version 1.13
+=====================
 
-Version 1.0 supports Powermail only. Support for the TYPO3 Form Framework
-(EXT:form) is planned for version 1.1.
+Version 1.13 is a beta release and supports Powermail only. Support for the
+TYPO3 Form Framework (EXT:form) is planned for a future version.
 
 See :ref:`known-problems` for the current limitations.

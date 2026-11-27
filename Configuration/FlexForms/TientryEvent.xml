@@ -30,6 +30,28 @@
                             <size>10</size>
                         </config>
                     </settings.eventIdManual>
+                    <settings.nameMarkers>
+                        <label>LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:flexform.nameMarkers</label>
+                        <description>LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:flexform.nameMarkers.description</description>
+                        <config>
+                            <type>input</type>
+                            <size>40</size>
+                            <eval>trim</eval>
+                            <default>name</default>
+                            <placeholder>name</placeholder>
+                        </config>
+                    </settings.nameMarkers>
+                    <settings.emailMarker>
+                        <label>LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:flexform.emailMarker</label>
+                        <description>LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:flexform.emailMarker.description</description>
+                        <config>
+                            <type>input</type>
+                            <size>40</size>
+                            <eval>trim</eval>
+                            <default>email</default>
+                            <placeholder>email</placeholder>
+                        </config>
+                    </settings.emailMarker>
                     <settings.locale>
                         <label>LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:flexform.locale</label>
                         <description>LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:flexform.locale.description</description>

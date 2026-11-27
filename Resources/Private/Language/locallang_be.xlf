@@ -36,6 +36,18 @@
             <trans-unit id="flexform.eventIdManual.description" resname="flexform.eventIdManual.description">
                 <source>Used only if no event is selected above. The ID is part of the event address in Tientry: /events/5/edit means ID 5.</source>
             </trans-unit>
+            <trans-unit id="flexform.nameMarkers" resname="flexform.nameMarkers">
+                <source>Field markers for the name</source>
+            </trans-unit>
+            <trans-unit id="flexform.nameMarkers.description" resname="flexform.nameMarkers.description">
+                <source>Marker of the Powermail field with the name. If the name is split into several fields, enter all markers in the right order, separated by commas, e.g. "firstname, lastname". The values are joined with a space. Empty: "name".</source>
+            </trans-unit>
+            <trans-unit id="flexform.emailMarker" resname="flexform.emailMarker">
+                <source>Field marker for the email address</source>
+            </trans-unit>
+            <trans-unit id="flexform.emailMarker.description" resname="flexform.emailMarker.description">
+                <source>Marker of the Powermail field with the email address. Tientry sends the ticket to this address. Empty: "email".</source>
+            </trans-unit>
             <trans-unit id="flexform.locale" resname="flexform.locale">
                 <source>Language of the ticket and the Tientry email</source>
             </trans-unit>

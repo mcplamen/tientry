@@ -15,36 +15,41 @@ Your administrator must have entered the Tientry API key first (see
 Prepare the form fields
 =======================
 
-Tientry needs the name and the email address of the visitor. In the
-Powermail form record, the fields must have these **markers**. You find the
-marker of a field in the tab :guilabel:`Extended`, section
-:guilabel:`Variables`. Powermail creates the marker from the field title; to
-set it yourself, enable :guilabel:`Enter your own Variable Name`:
+Tientry needs the name and the email address of the visitor. Every Powermail
+field has a **marker** (its variable name). You find it in the field record,
+tab :guilabel:`Extended`, section :guilabel:`Variables`. Powermail creates
+the marker from the field title; to set it yourself, enable
+:guilabel:`Enter your own Variable Name`.
+
+In the tab :guilabel:`Tientry` of the Powermail plugin you tell the
+extension which markers to use (see :ref:`editor-select-event`):
 
 ..  list-table::
     :header-rows: 1
-    :widths: 20 20 60
+    :widths: 30 20 50
 
-    *   -   Marker
-        -   Required
+    *   -   Field in the Tientry tab
+        -   Empty means
         -   Content
-    *   -   ``name``
-        -   yes
-        -   Full name of the visitor. Use one field for the whole name.
-    *   -   ``email``
-        -   yes
-        -   Email address of the visitor. Tientry sends the ticket to this
+    *   -   :guilabel:`Field markers for the name`
+        -   ``name``
+        -   One marker, or several markers separated by commas if the name
+            is split into several fields, for example
+            ``firstname, lastname``. The values are joined with a space in
+            this order. Empty fields are skipped.
+    *   -   :guilabel:`Field marker for the email address`
+        -   ``email``
+        -   The marker of the email field. Tientry sends the ticket to this
             address.
-    *   -   ``phone``
-        -   no
-        -   Phone number.
 
-The form can have any other fields. They are not sent to Tientry.
+If the form has a field with the marker ``phone``, its value is sent to
+Tientry as well. The form can have any other fields; they are not sent to
+Tientry.
 
 ..  tip::
 
-    Make the fields ``name`` and ``email`` mandatory in Powermail and give
-    ``email`` the validation "Email". Then a visitor cannot submit the form
+    Make the name and email fields mandatory in Powermail and give the email
+    field the validation "Email". Then a visitor cannot submit the form
     without the data Tientry needs.
 
 ..  _editor-select-event:
@@ -58,6 +63,10 @@ Select the event
 #.  In :guilabel:`Tientry event`, select the event. The list shows the
     events of the Tientry account with the event date and ID. Draft events
     are marked with ``[draft]``.
+#.  If your fields do not use the markers ``name`` and ``email``, enter
+    your markers in :guilabel:`Field markers for the name` and
+    :guilabel:`Field marker for the email address` (see
+    :ref:`editor-form-fields`).
 #.  Select the :guilabel:`Language of the ticket and the Tientry email`
     (see below).
 #.  Save.

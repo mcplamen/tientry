@@ -20,14 +20,17 @@ Powermail form.
 | Composer package  | `tientryteam/tientry`  |
 | TYPO3             | 13.4 LTS               |
 | PHP               | 8.2 - 8.4              |
+| State             | beta                   |
 | Powermail         | 13.x                   |
 
 ## Requirements
 
 * A Tientry account with at least one event and an API key
   (Tientry: *My account > API keys*).
-* Powermail 13 with a form that has fields with the markers `name` and
-  `email` (`phone` is optional).
+* Powermail 13 with a form that has a name field (or several, such as
+  first and last name) and an email field. You set their markers in the
+  **Tientry** tab of the Powermail plugin; the defaults are `name` and
+  `email`.
 
 ## Installation
 
@@ -60,7 +63,7 @@ and in the folder [Documentation/](Documentation/Index.rst).
 
 ## Roadmap
 
-* 1.1: support for the TYPO3 Form Framework (EXT:form).
+* Support for the TYPO3 Form Framework (EXT:form).
 
 ## License
 

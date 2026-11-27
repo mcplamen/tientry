@@ -6,17 +6,18 @@
 Change log
 ==========
 
-..  _changelog-1-0-0:
+..  _changelog-1-13-1:
 
-Version 1.0.0
-=============
+Version 1.13.1 (beta)
+=====================
 
 First public release.
 
 *   Registration of Powermail 13 form submissions as attendees in Tientry
     through the Tientry API.
 *   Tab :guilabel:`Tientry` in the Powermail plugin: event selection,
-    manual event ID, ticket language.
+    manual event ID, field markers for the name (one or several fields)
+    and the email address, ticket language.
 *   Ticket language "Automatic", which follows the language of the page.
 *   Google Wallet and PDF ticket buttons on the thank-you page and in the
     sender and receiver emails.

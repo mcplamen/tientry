@@ -19,6 +19,7 @@ use In2code\Powermail\Domain\Model\Mail;
 use Psr\Http\Message\ServerRequestInterface;
 use Tientryteam\Tientry\Dto\TicketRequestData;
 use Tientryteam\Tientry\Dto\TicketResult;
+use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -26,7 +27,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 /**
  * Thin Powermail -> Tientry adapter. The only place that knows how to
  * read name/email/phone from the Powermail Mail object and the event
- * ID and ticket language from the plugin settings.
+ * ID, field markers and ticket language from the plugin settings.
  *
  * It is called by the thank-you listener and by the mail listener.
  * Whichever runs first makes the API call; the other one gets the
@@ -39,6 +40,11 @@ final class PowermailTicketRegistrar
 
     private const FALLBACK_LOCALE = 'en';
 
+    /** Markers used when the Tientry tab leaves the fields empty. */
+    private const DEFAULT_NAME_MARKERS = 'name';
+    private const DEFAULT_EMAIL_MARKER = 'email';
+    private const PHONE_MARKER = 'phone';
+
     /** @var array<string, mixed> Settings read directly from the plugin FlexForm */
     private array $flexSettings = [];
 
@@ -47,7 +53,7 @@ final class PowermailTicketRegistrar
     ) {}
 
     /**
-     * Reads eventId / eventIdManual / locale directly from the FlexForm of
+     * Reads the Tientry settings directly from the FlexForm of
      * the Powermail content element ($contentData is the tt_content row).
      * Powermail does not pass unknown FlexForm keys to the controller
      * settings, so this is the main source of the Tientry settings.
@@ -70,7 +76,7 @@ final class PowermailTicketRegistrar
 
         $settings = is_array($converted['settings'] ?? null) ? $converted['settings'] : [];
 
-        foreach (['eventId', 'eventIdManual', 'locale'] as $key) {
+        foreach (['eventId', 'eventIdManual', 'nameMarkers', 'emailMarker', 'locale'] as $key) {
             if (isset($settings[$key]) && $settings[$key] !== '') {
                 $this->flexSettings[$key] = $settings[$key];
             }
@@ -95,12 +101,41 @@ final class PowermailTicketRegistrar
 
         $answers = $mail->getAnswersByFieldMarker();
 
-        $name = trim((string)(($answers['name'] ?? null)?->getValue() ?? ''));
-        $email = trim((string)(($answers['email'] ?? null)?->getValue() ?? ''));
-        $phone = trim((string)(($answers['phone'] ?? null)?->getValue() ?? ''));
+        $nameMarkers = $this->parseMarkers((string)($this->setting($settings, 'nameMarkers') ?? ''));
+        if ($nameMarkers === []) {
+            $nameMarkers = [self::DEFAULT_NAME_MARKERS];
+        }
+
+        $emailMarkers = $this->parseMarkers((string)($this->setting($settings, 'emailMarker') ?? ''));
+        $emailMarker = $emailMarkers[0] ?? self::DEFAULT_EMAIL_MARKER;
+
+        // Several name fields (e.g. "firstname, lastname") are joined with a space.
+        $nameParts = [];
+        foreach ($nameMarkers as $marker) {
+            $value = $this->answerValue($answers, $marker);
+            if ($value !== '') {
+                $nameParts[] = $value;
+            }
+        }
+
+        $name = implode(' ', $nameParts);
+        $email = $this->answerValue($answers, $emailMarker);
+        $phone = $this->answerValue($answers, self::PHONE_MARKER);
 
         if ($name === '' || $email === '') {
-            return TicketResult::failure('Name or email is missing. The form fields must use the markers "name" and "email".');
+            $message = sprintf(
+                'Name or email is missing. Name markers: "%s", email marker: "%s". Check the Tientry tab of the Powermail plugin.',
+                implode(', ', $nameMarkers),
+                $emailMarker
+            );
+            GeneralUtility::makeInstance(LogManager::class)
+                ->getLogger(__CLASS__)
+                ->warning($message, [
+                    'eventId' => $eventId,
+                    'markersInForm' => array_keys($answers),
+                ]);
+
+            return TicketResult::failure($message);
         }
 
         return $this->apiClient->register(new TicketRequestData(
@@ -110,6 +145,37 @@ final class PowermailTicketRegistrar
             phone: $phone !== '' ? $phone : null,
             locale: $this->resolveLocale((string)($this->setting($settings, 'locale') ?? 'auto')),
         ));
+    }
+
+    /**
+     * "firstname, lastname" or "firstname lastname" -> ['firstname', 'lastname'].
+     * Curly braces are removed, so "{firstname}" works as well.
+     *
+     * @return list<string>
+     */
+    private function parseMarkers(string $value): array
+    {
+        $value = str_replace(['{', '}'], '', strtolower($value));
+        $parts = preg_split('/[\s,;]+/', $value, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+
+        return array_values(array_unique($parts));
+    }
+
+    private function answerValue(array $answers, string $marker): string
+    {
+        $answer = $answers[$marker] ?? null;
+
+        if ($answer === null) {
+            return '';
+        }
+
+        $value = $answer->getValue();
+
+        if (is_array($value)) {
+            $value = implode(' ', array_filter(array_map('strval', $value), static fn(string $v): bool => trim($v) !== ''));
+        }
+
+        return trim((string)$value);
     }
 
     /**
