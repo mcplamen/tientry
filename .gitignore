@@ -1,0 +1,8 @@
+/.Build/
+/composer.lock
+/Documentation-GENERATED-temp/
+/tailor-version-artefact/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

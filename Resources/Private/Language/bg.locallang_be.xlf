@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="locallang_be.xlf" date="2026-11-25T00:00:00Z" product-name="tientry">
+        <header/>
+        <body>
+            <trans-unit id="extconf.apiBaseUrl" resname="extconf.apiBaseUrl">
+                <source>Tientry API base URL</source>
+                <target>Базов адрес на Tientry API</target>
+            </trans-unit>
+            <trans-unit id="extconf.apiKey" resname="extconf.apiKey">
+                <source>Tientry API key (create it in Tientry under My account &gt; API keys)</source>
+                <target>API ключ за Tientry (създава се в Tientry: Моят профил &gt; API ключове)</target>
+            </trans-unit>
+            <trans-unit id="flexform.sheetTitle" resname="flexform.sheetTitle">
+                <source>Tientry</source>
+                <target>Tientry</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId" resname="flexform.eventId">
+                <source>Tientry event</source>
+                <target>Събитие от Tientry</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.description" resname="flexform.eventId.description">
+                <source>The list is loaded from the Tientry account that the API key belongs to (Extension Configuration).</source>
+                <target>Списъкът се зарежда от Tientry акаунта, към който принадлежи API ключът (Extension Configuration).</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.none" resname="flexform.eventId.none">
+                <source>- Select an event -</source>
+                <target>- Изберете събитие -</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.loadError" resname="flexform.eventId.loadError">
+                <source>- Could not load events: %s (use the manual field) -</source>
+                <target>- Събитията не могат да се заредят: %s (ползвайте ръчното поле) -</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.noEvents" resname="flexform.eventId.noEvents">
+                <source>- No events in this Tientry account -</source>
+                <target>- Няма събития в този Tientry акаунт -</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.draft" resname="flexform.eventId.draft">
+                <source>[draft]</source>
+                <target>[чернова]</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventIdManual" resname="flexform.eventIdManual">
+                <source>Event ID (manual fallback)</source>
+                <target>Event ID ръчно (резервен вариант)</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventIdManual.description" resname="flexform.eventIdManual.description">
+                <source>Used only if no event is selected above. The ID is part of the event address in Tientry: /events/5/edit means ID 5.</source>
+                <target>Ползва се само ако по-горе не е избрано събитие. ID-то се вижда в адреса на събитието в Tientry, например /events/5/edit означава ID 5.</target>
+            </trans-unit>
+            <trans-unit id="flexform.locale" resname="flexform.locale">
+                <source>Language of the ticket and the Tientry email</source>
+                <target>Език на билета и имейла от Tientry</target>
+            </trans-unit>
+            <trans-unit id="flexform.locale.description" resname="flexform.locale.description">
+                <source>Tientry creates tickets in English and Bulgarian. "Automatic" uses the language of the page; pages in other languages get English tickets.</source>
+                <target>Tientry създава билети на английски и български. „Автоматично“ ползва езика на страницата; за страници на други езици билетът е на английски.</target>
+            </trans-unit>
+            <trans-unit id="flexform.locale.auto" resname="flexform.locale.auto">
+                <source>Automatic (page language)</source>
+                <target>Автоматично (езикът на страницата)</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

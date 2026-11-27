@@ -1,0 +1,18 @@
+{namespace vh=In2code\Powermail\ViewHelpers}
+<f:layout name="Mail" />
+
+<f:comment>
+    Copy of Mail/SenderMail.html (email to the visitor) from Powermail 13.
+    The only addition is the call of the partial Tientry/TicketLinks.
+    After a Powermail upgrade, compare this file with the original.
+</f:comment>
+
+<f:section name="main">
+	<vh:misc.variables mail="{mail}" type="mail" function="sender">
+		<f:format.html parseFuncTSPath="lib.parseFunc_powermail">{powermail_rte}</f:format.html>
+	</vh:misc.variables>
+
+	<f:render partial="Tientry/TicketLinks" arguments="{_all}" />
+
+	<f:render partial="Mail/DisclaimerLink" arguments="{_all}" />
+</f:section>

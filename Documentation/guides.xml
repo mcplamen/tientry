@@ -1,0 +1,20 @@
+<guides xmlns="https://www.phpdoc.org/guides"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://www.phpdoc.org/guides ../vendor/phpdocumentor/guides-cli/resources/schema/guides.xsd"
+        links-are-relative="true">
+    <extension class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
+               project-home="https://extensions.typo3.org/extension/tientry"
+               project-contact="mailto:mcplamen@gmail.com"
+               project-repository="https://github.com/tientryteam/tientry"
+               project-issues="https://github.com/tientryteam/tientry/issues"
+               edit-on-github="tientryteam/tientry"
+               edit-on-github-branch="main"
+               interlink-shortcode="tientryteam/tientry"
+               typo3-core-preferred="13.4"
+    />
+    <project title="Tientry"
+             release="1.0.0"
+             version="1.0"
+             copyright="since 2026 by Plamen Petkov &amp; contributors"
+    />
+</guides>

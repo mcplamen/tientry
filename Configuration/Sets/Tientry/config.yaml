@@ -1,0 +1,4 @@
+name: tientryteam/tientry
+label: 'Tientry: ticket links partial'
+optionalDependencies:
+  - in2code/powermail-main

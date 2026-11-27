@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="locallang_be.xlf" date="2026-11-25T00:00:00Z" product-name="tientry">
+        <header/>
+        <body>
+            <trans-unit id="extconf.apiBaseUrl" resname="extconf.apiBaseUrl">
+                <source>Tientry API base URL</source>
+                <target>Basis-URL der Tientry-API</target>
+            </trans-unit>
+            <trans-unit id="extconf.apiKey" resname="extconf.apiKey">
+                <source>Tientry API key (create it in Tientry under My account &gt; API keys)</source>
+                <target>Tientry-API-Schlüssel (in Tientry unter „My account &gt; API keys“ erstellen)</target>
+            </trans-unit>
+            <trans-unit id="flexform.sheetTitle" resname="flexform.sheetTitle">
+                <source>Tientry</source>
+                <target>Tientry</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId" resname="flexform.eventId">
+                <source>Tientry event</source>
+                <target>Tientry-Veranstaltung</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.description" resname="flexform.eventId.description">
+                <source>The list is loaded from the Tientry account that the API key belongs to (Extension Configuration).</source>
+                <target>Die Liste wird aus dem Tientry-Konto geladen, zu dem der API-Schlüssel gehört (Extension Configuration).</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.none" resname="flexform.eventId.none">
+                <source>- Select an event -</source>
+                <target>- Veranstaltung auswählen -</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.loadError" resname="flexform.eventId.loadError">
+                <source>- Could not load events: %s (use the manual field) -</source>
+                <target>- Veranstaltungen konnten nicht geladen werden: %s (manuelles Feld verwenden) -</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.noEvents" resname="flexform.eventId.noEvents">
+                <source>- No events in this Tientry account -</source>
+                <target>- Keine Veranstaltungen in diesem Tientry-Konto -</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventId.draft" resname="flexform.eventId.draft">
+                <source>[draft]</source>
+                <target>[Entwurf]</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventIdManual" resname="flexform.eventIdManual">
+                <source>Event ID (manual fallback)</source>
+                <target>Veranstaltungs-ID (manuell, Ausweichlösung)</target>
+            </trans-unit>
+            <trans-unit id="flexform.eventIdManual.description" resname="flexform.eventIdManual.description">
+                <source>Used only if no event is selected above. The ID is part of the event address in Tientry: /events/5/edit means ID 5.</source>
+                <target>Wird nur verwendet, wenn oben keine Veranstaltung ausgewählt ist. Die ID steht in der Adresse der Veranstaltung in Tientry: /events/5/edit bedeutet ID 5.</target>
+            </trans-unit>
+            <trans-unit id="flexform.locale" resname="flexform.locale">
+                <source>Language of the ticket and the Tientry email</source>
+                <target>Sprache des Tickets und der Tientry-E-Mail</target>
+            </trans-unit>
+            <trans-unit id="flexform.locale.description" resname="flexform.locale.description">
+                <source>Tientry creates tickets in English and Bulgarian. "Automatic" uses the language of the page; pages in other languages get English tickets.</source>
+                <target>Tientry erstellt Tickets auf Englisch und Bulgarisch. „Automatisch“ verwendet die Sprache der Seite; Seiten in anderen Sprachen erhalten englische Tickets.</target>
+            </trans-unit>
+            <trans-unit id="flexform.locale.auto" resname="flexform.locale.auto">
+                <source>Automatic (page language)</source>
+                <target>Automatisch (Sprache der Seite)</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

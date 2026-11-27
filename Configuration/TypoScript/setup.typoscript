@@ -1,0 +1,4 @@
+# Tientry: makes the partial Tientry/TicketLinks available to Powermail.
+# Index 50 must be unique in plugin.tx_powermail.view.partialRootPaths.
+# If your site package already uses 50, override the index in your own TypoScript.
+plugin.tx_powermail.view.partialRootPaths.50 = EXT:tientry/Resources/Private/Partials/

@@ -1,0 +1,13 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Tientryteam\Tientry\:
+    resource: '../Classes/*'
+    exclude: '../Classes/Dto/*'
+
+  # Fetched with GeneralUtility::makeInstance() from EventItemsProcFunc (backend select box)
+  Tientryteam\Tientry\Service\TientryApiClient:
+    public: true

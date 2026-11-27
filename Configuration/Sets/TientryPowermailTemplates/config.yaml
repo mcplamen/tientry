@@ -1,0 +1,4 @@
+name: tientryteam/tientry-powermail-templates
+label: 'Tientry: Powermail templates with ticket buttons'
+dependencies:
+  - tientryteam/tientry

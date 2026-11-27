@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="bg" datatype="plaintext" original="locallang.xlf" date="2026-11-25T00:00:00Z" product-name="tientry">
+        <header/>
+        <body>
+            <trans-unit id="ticket.addToWallet" resname="ticket.addToWallet">
+                <source>Add to Google Wallet</source>
+                <target>Добави в Google Wallet</target>
+            </trans-unit>
+            <trans-unit id="ticket.walletHint" resname="ticket.walletHint">
+                <source>Android devices only</source>
+                <target>Само за Android</target>
+            </trans-unit>
+            <trans-unit id="ticket.downloadPdf" resname="ticket.downloadPdf">
+                <source>Download PDF ticket</source>
+                <target>Изтегли PDF билет</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

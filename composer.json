@@ -1,0 +1,55 @@
+{
+    "name": "tientryteam/tientry",
+    "type": "typo3-cms-extension",
+    "description": "Tientry - Register Powermail form submissions as attendees in Tientry (tientry.eu) and show the Google Wallet pass and PDF ticket on the thank-you page and in the emails.",
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "powermail",
+        "tickets",
+        "events",
+        "registration",
+        "google wallet",
+        "tientry"
+    ],
+    "homepage": "https://tientry.eu",
+    "authors": [
+        {
+            "name": "Plamen Petkov",
+            "role": "Developer",
+            "email": "mcplamen@gmail.com",
+            "homepage": "https://tientry.eu"
+        }
+    ],
+    "license": "GPL-2.0-or-later",
+    "support": {
+        "issues": "https://github.com/tientryteam/tientry/issues",
+        "source": "https://github.com/tientryteam/tientry",
+        "docs": "https://docs.typo3.org/p/tientryteam/tientry/main/en-us/"
+    },
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^13.4",
+        "typo3/cms-frontend": "^13.4",
+        "in2code/powermail": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tientryteam\\Tientry\\": "Classes/"
+        }
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin",
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "tientry",
+            "web-dir": ".Build/public"
+        }
+    }
+}

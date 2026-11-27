@@ -1,0 +1,22 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+    paths: ['Documentation/**', 'composer.json']
+  pull_request:
+    paths: ['Documentation/**', 'composer.json']
+
+jobs:
+  render:
+    name: Test-render the documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Render with the official TYPO3 documentation image
+        run: >
+          docker run --rm --pull always
+          -v "${{ github.workspace }}:/project"
+          ghcr.io/typo3-documentation/render-guides:latest
+          --config=Documentation --no-progress --minimal-test

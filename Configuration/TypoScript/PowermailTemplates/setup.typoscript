@@ -1,0 +1,6 @@
+# Tientry: ready-made copies of the Powermail templates Form/Create,
+# Mail/SenderMail and Mail/ReceiverMail that render the ticket buttons.
+# Index 5 sits above Powermail itself (0) and its constant (1), and below
+# the indexes site packages usually use (10, 100 ...), so your own
+# templates still win.
+plugin.tx_powermail.view.templateRootPaths.5 = EXT:tientry/Resources/Private/Templates/

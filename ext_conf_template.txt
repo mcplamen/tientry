@@ -1,0 +1,5 @@
+# cat=api//10; type=string; label=LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:extconf.apiBaseUrl
+apiBaseUrl = https://tientry.eu/api
+
+# cat=api//20; type=string; label=LLL:EXT:tientry/Resources/Private/Language/locallang_be.xlf:extconf.apiKey
+apiKey =
