@@ -71,6 +71,14 @@
                                     <label>Български (Bulgarian)</label>
                                     <value>bg</value>
                                 </numIndex>
+                                <numIndex index="3">
+                                    <label>Deutsch (German)</label>
+                                    <value>de</value>
+                                </numIndex>
+                                <numIndex index="4">
+                                    <label>Español (Spanish)</label>
+                                    <value>es</value>
+                                </numIndex>
                             </items>
                             <default>auto</default>
                         </config>

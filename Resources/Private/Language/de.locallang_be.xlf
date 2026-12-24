@@ -68,12 +68,60 @@
                 <target>Sprache des Tickets und der Tientry-E-Mail</target>
             </trans-unit>
             <trans-unit id="flexform.locale.description" resname="flexform.locale.description">
-                <source>Tientry creates tickets in English and Bulgarian. "Automatic" uses the language of the page; pages in other languages get English tickets.</source>
-                <target>Tientry erstellt Tickets auf Englisch und Bulgarisch. „Automatisch“ verwendet die Sprache der Seite; Seiten in anderen Sprachen erhalten englische Tickets.</target>
+                <source>Tientry creates tickets in English, Bulgarian, German and Spanish. "Automatic" uses the language of the page; pages in other languages get English tickets.</source>
+                <target>Tientry erstellt Tickets auf Englisch, Bulgarisch, Deutsch und Spanisch. „Automatisch“ verwendet die Sprache der Seite; Seiten in anderen Sprachen erhalten englische Tickets.</target>
             </trans-unit>
             <trans-unit id="flexform.locale.auto" resname="flexform.locale.auto">
                 <source>Automatic (page language)</source>
                 <target>Automatisch (Sprache der Seite)</target>
+            </trans-unit>
+            <trans-unit id="sfeventmgt.tab" resname="sfeventmgt.tab">
+                <source>Tientry</source>
+                <target>Tientry</target>
+            </trans-unit>
+            <trans-unit id="sfeventmgt.locale.auto" resname="sfeventmgt.locale.auto">
+                <source>Automatic (language of the registration)</source>
+                <target>Automatisch (Sprache der Anmeldung)</target>
+            </trans-unit>
+            <trans-unit id="sfeventmgt.locale.description" resname="sfeventmgt.locale.description">
+                <source>Tientry creates tickets in English, Bulgarian, German and Spanish. "Automatic" uses the language of the page on which the visitor registered; other languages get English tickets.</source>
+                <target>Tientry erstellt Tickets auf Englisch, Bulgarisch, Deutsch und Spanisch. „Automatisch“ verwendet die Sprache der Seite, auf der sich der Besucher angemeldet hat; andere Sprachen erhalten englische Tickets.</target>
+            </trans-unit>
+            <trans-unit id="registration.status" resname="registration.status">
+                <source>Tientry ticket</source>
+                <target>Tientry-Ticket</target>
+            </trans-unit>
+            <trans-unit id="registration.status.none" resname="registration.status.none">
+                <source>No ticket</source>
+                <target>Kein Ticket</target>
+            </trans-unit>
+            <trans-unit id="registration.status.active" resname="registration.status.active">
+                <source>Active</source>
+                <target>Aktiv</target>
+            </trans-unit>
+            <trans-unit id="registration.status.cancelled" resname="registration.status.cancelled">
+                <source>Cancelled</source>
+                <target>Storniert</target>
+            </trans-unit>
+            <trans-unit id="registration.status.error" resname="registration.status.error">
+                <source>Error</source>
+                <target>Fehler</target>
+            </trans-unit>
+            <trans-unit id="registration.message" resname="registration.message">
+                <source>Tientry message</source>
+                <target>Meldung von Tientry</target>
+            </trans-unit>
+            <trans-unit id="registration.registrationId" resname="registration.registrationId">
+                <source>Tientry registration ID</source>
+                <target>Tientry-Anmelde-ID</target>
+            </trans-unit>
+            <trans-unit id="registration.ticketUrl" resname="registration.ticketUrl">
+                <source>PDF ticket</source>
+                <target>PDF-Ticket</target>
+            </trans-unit>
+            <trans-unit id="registration.walletUrl" resname="registration.walletUrl">
+                <source>Google Wallet link</source>
+                <target>Google-Wallet-Link</target>
             </trans-unit>
         </body>
     </file>

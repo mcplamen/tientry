@@ -6,7 +6,13 @@ services:
 
   Tientryteam\Tientry\:
     resource: '../Classes/*'
-    exclude: '../Classes/Dto/*'
+    # Dto: plain data objects. Integration: registered in Services.php,
+    # only when the matching extension is installed.
+    # EventListener and Service/PowermailTicketRegistrar.php: old locations
+    # before 1.13.2, ignored in case an update left the old files behind.
+    exclude:
+      - '../Classes/{Dto,Integration,EventListener}/*'
+      - '../Classes/Service/PowermailTicketRegistrar.php'
 
   # Fetched with GeneralUtility::makeInstance() from EventItemsProcFunc (backend select box)
   Tientryteam\Tientry\Service\TientryApiClient:

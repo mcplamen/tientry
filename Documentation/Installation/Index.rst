@@ -30,7 +30,9 @@ Classic mode
     ``tientry`` and import it.
 #.  Activate the extension if it is not active yet.
 
-Powermail 13 must be installed and active as well.
+Install the extension you want to connect as well: Powermail 13 and/or
+sf_event_mgt 8. The integrations are switched on automatically for the
+installed extensions.
 
 ..  _installation-next:
 

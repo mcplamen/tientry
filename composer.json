@@ -1,11 +1,12 @@
 {
     "name": "tientryteam/tientry",
     "type": "typo3-cms-extension",
-    "description": "Tientry - Register Powermail form submissions as attendees in Tientry (tientry.eu) and show the Google Wallet pass and PDF ticket on the thank-you page and in the emails.",
+    "description": "Tientry - Wallet-ready tickets for TYPO3 events: registers Powermail form submissions and sf_event_mgt registrations as attendees in Tientry (tientry.eu) and shows the Google Wallet pass and PDF ticket on the website and in the emails.",
     "keywords": [
         "TYPO3",
         "extension",
         "powermail",
+        "sf_event_mgt",
         "tickets",
         "events",
         "registration",
@@ -30,8 +31,11 @@
     "require": {
         "php": "^8.2",
         "typo3/cms-core": "^13.4",
-        "typo3/cms-frontend": "^13.4",
-        "in2code/powermail": "^13.0"
+        "typo3/cms-frontend": "^13.4"
+    },
+    "suggest": {
+        "in2code/powermail": "Register Powermail form submissions in Tientry (^13.0)",
+        "derhansen/sf_event_mgt": "Register sf_event_mgt registrations in Tientry (^8.6)"
     },
     "autoload": {
         "psr-4": {

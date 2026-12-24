@@ -19,3 +19,9 @@ ExtensionManagementUtility::addStaticFile(
     'Configuration/TypoScript/PowermailTemplates/',
     'Tientry: Powermail templates with ticket buttons'
 );
+
+ExtensionManagementUtility::addStaticFile(
+    'tientry',
+    'Configuration/TypoScript/SfEventMgtTemplates/',
+    'Tientry: sf_event_mgt templates with ticket buttons'
+);

@@ -1,0 +1,4 @@
+name: tientryteam/tientry-sf-event-mgt-templates
+label: 'Tientry: sf_event_mgt templates with ticket buttons'
+optionalDependencies:
+  - derhansen/sf_event_mgt

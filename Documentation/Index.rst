@@ -28,9 +28,9 @@ Tientry
 
 ----
 
-Register visitors who submit a Powermail form as attendees of an event in
-`Tientry <https://tientry.eu>`__ and show their Google Wallet pass and PDF
-ticket on the thank-you page and in the emails.
+Register visitors from Powermail forms and sf_event_mgt registrations as
+attendees of an event in `Tientry <https://tientry.eu>`__, and show their
+Google Wallet pass and PDF ticket on the website and in the emails.
 
 ----
 
@@ -40,6 +40,7 @@ ticket on the thank-you page and in the emails.
 *   :ref:`installation`: Composer or TYPO3 Extension Repository
 *   :ref:`configuration`: API key, site sets, static templates, own templates
 *   :ref:`for-editors`: connect a Powermail form to a Tientry event
+*   :ref:`sf-event-mgt`: tickets for registrations of sf_event_mgt
 *   :ref:`known-problems`: current limitations
 *   :ref:`changelog`
 
@@ -52,5 +53,6 @@ ticket on the thank-you page and in the emails.
     Installation/Index
     Configuration/Index
     Editor/Index
+    SfEventMgt/Index
     KnownProblems/Index
     ChangeLog/Index

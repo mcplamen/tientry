@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:tientry="http://typo3.org/ns/Tientryteam/Tientry/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:comment>
+    Copy of Event/ConfirmRegistration.html (page after the confirmation link) from sf_event_mgt 8.6.
+    The only addition is the ViewHelper tientry:sfEventMgt.ticketLinks.
+    After an sf_event_mgt upgrade, compare this file with the original.
+</f:comment>
+
+
+<f:layout name="Default" />
+
+<f:section name="main">
+    <h1><f:translate key="{titleKey}" /></h1>
+    <p>
+        <f:translate key="{messageKey}" />
+    </p>
+    <tientry:sfEventMgt.ticketLinks registration="{registration}" />
+</f:section>
+
+</html>

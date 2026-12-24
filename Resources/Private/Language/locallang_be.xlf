@@ -52,10 +52,46 @@
                 <source>Language of the ticket and the Tientry email</source>
             </trans-unit>
             <trans-unit id="flexform.locale.description" resname="flexform.locale.description">
-                <source>Tientry creates tickets in English and Bulgarian. "Automatic" uses the language of the page; pages in other languages get English tickets.</source>
+                <source>Tientry creates tickets in English, Bulgarian, German and Spanish. "Automatic" uses the language of the page; pages in other languages get English tickets.</source>
             </trans-unit>
             <trans-unit id="flexform.locale.auto" resname="flexform.locale.auto">
                 <source>Automatic (page language)</source>
+            </trans-unit>
+            <trans-unit id="sfeventmgt.tab" resname="sfeventmgt.tab">
+                <source>Tientry</source>
+            </trans-unit>
+            <trans-unit id="sfeventmgt.locale.auto" resname="sfeventmgt.locale.auto">
+                <source>Automatic (language of the registration)</source>
+            </trans-unit>
+            <trans-unit id="sfeventmgt.locale.description" resname="sfeventmgt.locale.description">
+                <source>Tientry creates tickets in English, Bulgarian, German and Spanish. "Automatic" uses the language of the page on which the visitor registered; other languages get English tickets.</source>
+            </trans-unit>
+            <trans-unit id="registration.status" resname="registration.status">
+                <source>Tientry ticket</source>
+            </trans-unit>
+            <trans-unit id="registration.status.none" resname="registration.status.none">
+                <source>No ticket</source>
+            </trans-unit>
+            <trans-unit id="registration.status.active" resname="registration.status.active">
+                <source>Active</source>
+            </trans-unit>
+            <trans-unit id="registration.status.cancelled" resname="registration.status.cancelled">
+                <source>Cancelled</source>
+            </trans-unit>
+            <trans-unit id="registration.status.error" resname="registration.status.error">
+                <source>Error</source>
+            </trans-unit>
+            <trans-unit id="registration.message" resname="registration.message">
+                <source>Tientry message</source>
+            </trans-unit>
+            <trans-unit id="registration.registrationId" resname="registration.registrationId">
+                <source>Tientry registration ID</source>
+            </trans-unit>
+            <trans-unit id="registration.ticketUrl" resname="registration.ticketUrl">
+                <source>PDF ticket</source>
+            </trans-unit>
+            <trans-unit id="registration.walletUrl" resname="registration.walletUrl">
+                <source>Google Wallet link</source>
             </trans-unit>
         </body>
     </file>

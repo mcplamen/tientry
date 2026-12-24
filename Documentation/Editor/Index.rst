@@ -17,9 +17,18 @@ Prepare the form fields
 
 Tientry needs the name and the email address of the visitor. Every Powermail
 field has a **marker** (its variable name). You find it in the field record,
-tab :guilabel:`Extended`, section :guilabel:`Variables`. Powermail creates
-the marker from the field title; to set it yourself, enable
-:guilabel:`Enter your own Variable Name`.
+tab :guilabel:`Extended`, section :guilabel:`Variables`, field
+:guilabel:`Individual Fieldname to use as Variable`. Powermail creates the
+marker from the field title; to set it yourself, enable
+:guilabel:`Add my own Variable Name`.
+
+..  figure:: /Images/field.png
+    :alt: Powermail field record, tab Extended, section Variables with the
+        marker name of the field
+    :class: with-shadow
+    :zoom: lightbox
+
+    The marker of a Powermail field, here name
 
 In the tab :guilabel:`Tientry` of the Powermail plugin you tell the
 extension which markers to use (see :ref:`editor-select-event`):
@@ -59,7 +68,26 @@ Select the event
 
 #.  Open the page with the Powermail content element in
     :guilabel:`Web > Page` and edit the element.
-#.  Open the tab :guilabel:`Tientry`.
+
+    ..  figure:: /Images/powermail.png
+        :alt: Powermail content element in the page module with the edit button
+        :class: with-shadow
+        :zoom: lightbox
+
+        Edit the Powermail content element
+
+#.  Open the tab :guilabel:`Plugin`, then the tab :guilabel:`Tientry` in the
+    plugin options.
+
+    ..  figure:: /Images/powermail1.png
+        :alt: Tab Tientry in the Powermail plugin options with the event, the
+            manual event ID, the field markers for name and email address and
+            the ticket language
+        :class: with-shadow
+        :zoom: lightbox
+
+        The tab Tientry in the Powermail plugin
+
 #.  In :guilabel:`Tientry event`, select the event. The list shows the
     events of the Tientry account with the event date and ID. Draft events
     are marked with ``[draft]``.
@@ -85,7 +113,8 @@ to Tientry.
 Language of the ticket
 ======================
 
-Tientry creates tickets and emails in English and Bulgarian.
+Tientry creates tickets and emails in English, Bulgarian, German and
+Spanish.
 
 ..  list-table::
     :header-rows: 1
@@ -94,12 +123,10 @@ Tientry creates tickets and emails in English and Bulgarian.
     *   -   Option
         -   Result
     *   -   Automatic (page language)
-        -   Bulgarian on Bulgarian pages, English on all other pages. This is
-            the default.
-    *   -   English
-        -   Always English.
-    *   -   Български (Bulgarian)
-        -   Always Bulgarian.
+        -   The language of the page: Bulgarian, German or Spanish on pages in
+            these languages, English on all other pages. This is the default.
+    *   -   English, Български (Bulgarian), Deutsch (German), Español (Spanish)
+        -   Always this language.
 
 ..  _editor-test:
 

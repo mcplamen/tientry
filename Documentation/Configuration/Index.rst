@@ -8,11 +8,72 @@ Configuration
 
 You need three things:
 
-#.  The Tientry API key in the extension configuration.
+#.  A Tientry account with an event and an API key (see
+    :ref:`configuration-tientry`), and the API key in the extension
+    configuration.
 #.  The ticket buttons in the Powermail templates, either with the ready-made
     templates of this extension or in your own templates.
 #.  A Powermail form that is linked to a Tientry event (see
     :ref:`for-editors`).
+
+..  _configuration-tientry:
+
+Prepare Tientry
+===============
+
+#.  Open https://tientry.eu and select :guilabel:`Start for Free`.
+
+    ..  figure:: /Images/register.png
+        :alt: Start page of tientry.eu with the buttons Log in and Start for
+            Free
+        :class: with-shadow
+        :zoom: lightbox
+
+        The start page of Tientry
+
+#.  Create your free account with your name, email address and a password.
+
+    ..  figure:: /Images/register1.png
+        :alt: Tientry form Create your free account with the fields name, work
+            email and password
+        :class: with-shadow
+        :zoom: lightbox
+
+        Create a Tientry account
+
+#.  Select :guilabel:`Create event` and fill in the event: name,
+    description, image, date, time and place.
+
+    ..  figure:: /Images/eventregistration.png
+        :alt: Tientry form Create new event with event name, description, cover
+            image, date and time
+        :class: with-shadow
+        :zoom: lightbox
+
+        Create an event in Tientry
+
+#.  Choose the design of the ticket. The preview shows the PDF ticket; the
+    Google Wallet pass uses the same colour, logo and photo.
+
+    ..  figure:: /Images/eventregistration1.png
+        :alt: Ticket design section in Tientry with design templates, main
+            colour, text colour, font and a ticket preview
+        :class: with-shadow
+        :zoom: lightbox
+
+        Choose the ticket design
+
+#.  Open your profile, :guilabel:`API keys`. Enter a name that tells you
+    where the key is used, for example the name of the website, and select
+    :guilabel:`Create key`. Copy the key; it starts with ``tnt_``.
+
+    ..  figure:: /Images/apikeys.png
+        :alt: Tientry profile page API keys with the field Key name, the button
+            Create key and a list of keys
+        :class: with-shadow
+        :zoom: lightbox
+
+        Create an API key for the website
 
 ..  _configuration-extension:
 
@@ -21,6 +82,14 @@ Extension configuration
 
 Open :guilabel:`Admin Tools > Settings > Extension Configuration`, select
 ``tientry`` and fill in the fields.
+
+..  figure:: /Images/settings.png
+    :alt: TYPO3 Extension Configuration with the section tientry and the
+        fields Tientry API base URL and Tientry API key
+    :class: with-shadow
+    :zoom: lightbox
+
+    The extension configuration with the API key
 
 ..  list-table::
     :header-rows: 1
@@ -144,7 +213,7 @@ three templates, at the place where the buttons should appear:
     <f:render partial="Tientry/TicketLinks" arguments="{_all}" />
 
 The ready-made templates in
-:file:`EXT:tientry/Resources/Private/Templates/` show where the line goes.
+:file:`EXT:tientry/Resources/Private/Extensions/Powermail/Templates/` show where the line goes.
 
 ..  _configuration-typoscript:
 
@@ -161,11 +230,14 @@ The extension sets only view paths of Powermail:
 ..  code-block:: typoscript
     :caption: Set "tientryteam/tientry-powermail-templates" and static template "Powermail templates with ticket buttons"
 
-    plugin.tx_powermail.view.templateRootPaths.5 = EXT:tientry/Resources/Private/Templates/
+    plugin.tx_powermail.view.templateRootPaths.5 = EXT:tientry/Resources/Private/Extensions/Powermail/Templates/
 
-The template path uses index ``5``: above Powermail itself (``0`` and ``1``)
-and below the indexes site packages usually use (``10``, ``100``). Your own
-templates still win.
+The template path uses index ``5``: above Powermail itself (``0``) and the
+Powermail constant ``plugin.tx_powermail.view.templateRootPath`` (``1``),
+and below the indexes site packages usually use in TypoScript (``10``,
+``100``). If your own Powermail templates are set with that constant, do not
+use the set with the ready-made templates; add the partial to your own
+templates instead (see :ref:`configuration-own-templates`).
 
 If your site package already uses index ``50`` for Powermail partials,
 override it in your own TypoScript, for example:

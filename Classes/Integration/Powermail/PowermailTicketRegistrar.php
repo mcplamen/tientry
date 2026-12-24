@@ -13,15 +13,15 @@ declare(strict_types=1);
  * LICENSE file that was distributed with this source code.
  */
 
-namespace Tientryteam\Tientry\Service;
+namespace Tientryteam\Tientry\Integration\Powermail;
 
 use In2code\Powermail\Domain\Model\Mail;
-use Psr\Http\Message\ServerRequestInterface;
 use Tientryteam\Tientry\Dto\TicketRequestData;
 use Tientryteam\Tientry\Dto\TicketResult;
+use Tientryteam\Tientry\Service\LocaleResolver;
+use Tientryteam\Tientry\Service\TientryApiClient;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Service\FlexFormService;
-use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -35,11 +35,6 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 final class PowermailTicketRegistrar
 {
-    /** Ticket languages the Tientry API supports. */
-    public const SUPPORTED_LOCALES = ['en', 'bg'];
-
-    private const FALLBACK_LOCALE = 'en';
-
     /** Markers used when the Tientry tab leaves the fields empty. */
     private const DEFAULT_NAME_MARKERS = 'name';
     private const DEFAULT_EMAIL_MARKER = 'email';
@@ -50,6 +45,7 @@ final class PowermailTicketRegistrar
 
     public function __construct(
         private readonly TientryApiClient $apiClient,
+        private readonly LocaleResolver $localeResolver,
     ) {}
 
     /**
@@ -143,7 +139,7 @@ final class PowermailTicketRegistrar
             name: $name,
             email: $email,
             phone: $phone !== '' ? $phone : null,
-            locale: $this->resolveLocale((string)($this->setting($settings, 'locale') ?? 'auto')),
+            locale: $this->localeResolver->resolve((string)($this->setting($settings, 'locale') ?? 'auto')),
         ));
     }
 
@@ -193,28 +189,6 @@ final class PowermailTicketRegistrar
         ];
     }
 
-    /**
-     * "auto" (or an empty value) uses the language of the current site
-     * language if Tientry supports it, otherwise English.
-     */
-    private function resolveLocale(string $configured): string
-    {
-        if (in_array($configured, self::SUPPORTED_LOCALES, true)) {
-            return $configured;
-        }
-
-        $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
-        $siteLanguage = $request instanceof ServerRequestInterface ? $request->getAttribute('language') : null;
-
-        if ($siteLanguage instanceof SiteLanguage) {
-            $languageCode = strtolower($siteLanguage->getLocale()->getLanguageCode());
-            if (in_array($languageCode, self::SUPPORTED_LOCALES, true)) {
-                return $languageCode;
-            }
-        }
-
-        return self::FALLBACK_LOCALE;
-    }
 
     /**
      * Value from the controller settings, or from the FlexForm if empty.

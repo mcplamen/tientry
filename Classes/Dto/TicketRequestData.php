@@ -12,12 +12,11 @@ declare(strict_types=1);
  * For the full copyright and license information, please read the
  * LICENSE file that was distributed with this source code.
  */
-
 namespace Tientryteam\Tientry\Dto;
 
 /**
  * Neutral registration data. It knows nothing about Powermail or any
- * other form extension: every adapter translates its own data into
+ * other extension: every integration translates its own data into
  * this object before calling TientryApiClient.
  */
 final class TicketRequestData
@@ -28,5 +27,9 @@ final class TicketRequestData
         public readonly string $email,
         public readonly ?string $phone = null,
         public readonly string $locale = 'en',
+        public readonly ?string $company = null,
+        public readonly ?string $message = null,
+        /** ID of the registration in the calling system, e.g. "sf_event_mgt:45" */
+        public readonly ?string $externalId = null,
     ) {}
 }

@@ -13,10 +13,9 @@ declare(strict_types=1);
  * LICENSE file that was distributed with this source code.
  */
 
-namespace Tientryteam\Tientry\EventListener;
+namespace Tientryteam\Tientry\Integration\Powermail;
 
 use In2code\Powermail\Events\FormControllerCreateActionBeforeRenderViewEvent;
-use Tientryteam\Tientry\Service\PowermailTicketRegistrar;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Utility\GeneralUtility;

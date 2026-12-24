@@ -1,0 +1,7 @@
+# Tientry: ready-made copies of the sf_event_mgt templates
+# Event/ConfirmRegistration, Notification/User/RegistrationConfirmed and
+# Notification/User/RegistrationWaitlistMoveUp with the ticket buttons.
+# All other sf_event_mgt templates are taken from sf_event_mgt itself.
+# If your site package has its own sf_event_mgt templates, do not use
+# this file; add the ViewHelper to your own templates instead.
+plugin.tx_sfeventmgt.view.templateRootPaths.5 = EXT:tientry/Resources/Private/Extensions/SfEventMgt/Templates/

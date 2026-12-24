@@ -24,14 +24,16 @@ use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
- * The only connection to the Tientry API. It knows nothing about Powermail.
+ * The only connection to the Tientry API. It knows nothing about Powermail
+ * or any other extension.
  *
  * Authentication uses an API key (header X-API-Key) created in Tientry
  * under My account > API keys. The key is never written to the log.
  *
- * register() caches the result for the current request by event ID and
- * email, so the thank-you page and the emails never create more than
- * one registration per form submission.
+ * register() caches the result for the current request by event ID,
+ * email and external ID, so the thank-you page and the emails never
+ * create more than one registration per submission. With an external ID,
+ * Tientry itself also returns the existing registration on repeated calls.
  */
 final class TientryApiClient
 {
@@ -47,7 +49,7 @@ final class TientryApiClient
 
     public function register(TicketRequestData $data): TicketResult
     {
-        $cacheKey = $data->eventId . ':' . strtolower($data->email);
+        $cacheKey = $data->eventId . ':' . strtolower($data->email) . ':' . ($data->externalId ?? '');
 
         if (isset($this->cache[$cacheKey])) {
             return $this->cache[$cacheKey];
@@ -67,12 +69,15 @@ final class TientryApiClient
                         'Accept' => 'application/json',
                         'X-API-Key' => $apiKey,
                     ],
-                    'json' => [
+                    'json' => array_filter([
                         'name' => $data->name,
                         'email' => $data->email,
                         'phone' => $data->phone,
+                        'company' => $data->company,
+                        'message' => $data->message,
                         'locale' => $data->locale,
-                    ],
+                        'externalId' => $data->externalId,
+                    ], static fn(mixed $value): bool => $value !== null && $value !== ''),
                     'timeout' => 15,
                     // Guzzle throws on 4xx/5xx by default; we want to read
                     // the error message from the response body instead.
@@ -85,16 +90,22 @@ final class TientryApiClient
 
             if ($statusCode >= 200 && $statusCode < 300) {
                 $result = TicketResult::fromApiResponse($json);
-                $logger->info('Tientry ticket created', [
+                $logger->info($result->existing ? 'Tientry returned an existing registration' : 'Tientry ticket created', [
                     'eventId' => $data->eventId,
                     'email' => $data->email,
+                    'registrationId' => $result->registrationId,
+                    'externalId' => $data->externalId,
                 ]);
             } else {
-                $errorMessage = (string)($json['message'] ?? ('HTTP ' . $statusCode));
-                $result = TicketResult::failure($errorMessage);
+                $errorCode = isset($json['code']) ? (string)$json['code'] : null;
+                $errorMessage = (string)($json['message'] ?? ($errorCode === 'EVENT_FULL' ? 'The event is full.' : ('HTTP ' . $statusCode)));
+                $result = TicketResult::failure($errorMessage, $errorCode);
                 $logger->warning('Tientry API returned an error', [
                     'statusCode' => $statusCode,
+                    'code' => $errorCode,
                     'message' => $errorMessage,
+                    'eventId' => $data->eventId,
+                    'externalId' => $data->externalId,
                 ]);
             }
         } catch (\Throwable $e) {
@@ -104,6 +115,57 @@ final class TientryApiClient
 
         $this->cache[$cacheKey] = $result;
         return $result;
+    }
+
+    /**
+     * Cancels a registration by the external ID it was registered with.
+     * The ticket and the Google Wallet pass stop working. Cancelling twice
+     * is not an error.
+     *
+     * @return array{success: bool, status: ?string, error: ?string, notFound: bool}
+     */
+    public function cancelByExternalId(int $eventId, string $externalId, bool $notifyAttendee = false): array
+    {
+        $logger = $this->logger();
+
+        try {
+            [$baseUrl, $apiKey] = $this->loadConnection();
+
+            $response = $this->requestFactory->request(
+                $baseUrl . '/events/' . $eventId . '/registrations/by-external-id/' . rawurlencode($externalId) . '/cancel',
+                'POST',
+                [
+                    'headers' => [
+                        'Content-Type' => 'application/json',
+                        'Accept' => 'application/json',
+                        'X-API-Key' => $apiKey,
+                    ],
+                    'json' => ['notifyAttendee' => $notifyAttendee],
+                    'timeout' => 15,
+                    'http_errors' => false,
+                ]
+            );
+
+            $statusCode = $response->getStatusCode();
+            $json = json_decode($response->getBody()->getContents(), true) ?? [];
+
+            if ($statusCode >= 200 && $statusCode < 300) {
+                $logger->info('Tientry registration cancelled', ['eventId' => $eventId, 'externalId' => $externalId]);
+                return ['success' => true, 'status' => (string)($json['status'] ?? 'cancelled'), 'error' => null, 'notFound' => false];
+            }
+
+            $error = (string)($json['message'] ?? ('HTTP ' . $statusCode));
+            $logger->warning('Tientry cancellation failed', [
+                'statusCode' => $statusCode,
+                'message' => $error,
+                'eventId' => $eventId,
+                'externalId' => $externalId,
+            ]);
+            return ['success' => false, 'status' => null, 'error' => $error, 'notFound' => $statusCode === 404];
+        } catch (\Throwable $e) {
+            $logger->error('Tientry cancellation failed', ['exception' => $e->getMessage()]);
+            return ['success' => false, 'status' => null, 'error' => $e->getMessage(), 'notFound' => false];
+        }
     }
 
     /**
